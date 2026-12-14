@@ -121,3 +121,10 @@ fun test_round_trip() {
     assert_eq_str(t2.get(0, 1), "hello, world")
     assert_eq_str(t2.get(1, 1), "line1\nline2")
 }
+
+fun test_non_ascii_fields() {
+    let t = ok(Csv.new().with_header(), "名前,メモ\n山田,\"こんにちは, 世界\"\nZoë,\"naïve\n\"\"café\"\"\"\n")
+    assert_eq_str(t.get(0, 0), "山田")
+    assert_eq_str(t.get(0, 1), "こんにちは, 世界")
+    assert_eq_str(t.get(1, 1), "naïve\n\"café\"")
+}

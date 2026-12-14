@@ -135,11 +135,12 @@ impl Csv {
         var started = false
         var line = 1
         var i = 0
-        let n = text.length()
+        let cs = text.chars()
+        let n = len(cs)
         while i < n {
-            let c = text.char_at(i)
+            let c = cs[i]
             if c == "\"" {
-                if i + 1 < n and text.char_at(i + 1) == "\"" {
+                if i + 1 < n and cs[i + 1] == "\"" {
                     field = field.concat("\"")
                     i += 2
                 } else {
