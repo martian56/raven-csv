@@ -60,6 +60,8 @@ fun test_trim() {
     assert_eq_str(t.get(0, 1), "b")
     let q = ok(Csv.new().trimmed(), "\"  spaced  \"\n")
     assert_eq_str(q.get(0, 0), "  spaced  ")
+    let u = ok(Csv.new().trimmed(), "\u{a0}a\u{a0},b\n")
+    assert_eq_str(u.get(0, 0), "a")
 }
 
 fun test_custom_delimiter() {
