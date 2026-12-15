@@ -10,7 +10,7 @@ quoted when it actually needs to be. It's all in `lib.rv`, with no dependencies.
 
 ```toml
 [dependencies]
-"github.com/martian56/raven-csv" = "v0.8.0"
+"github.com/martian56/raven-csv" = "v0.9.0"
 ```
 
 ## Reading
@@ -76,7 +76,7 @@ needing a `match` everywhere.
 | `Csv.new()` | A reader: comma delimiter, no header, no trim |
 | `csv.delimiter(d)` | A copy using `d` as the field delimiter |
 | `csv.with_header()` | A copy that treats the first row as headers |
-| `csv.trimmed()` | A copy that trims unquoted fields |
+| `csv.trimmed()` | A copy that trims whitespace, Unicode spaces such as U+00A0 included, from unquoted fields |
 | `csv.parse(text)` | Parse into a `Table`, returns `Result[Table, CsvError]` |
 
 ### `Table`

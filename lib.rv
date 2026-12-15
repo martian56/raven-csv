@@ -139,48 +139,52 @@ impl Csv {
         let n = len(cs)
         while i < n {
             let c = cs[i]
-            if c == "\"" {
-                if i + 1 < n and cs[i + 1] == "\"" {
-                    field = field.concat("\"")
-                    i += 2
+            if in_quotes {
+                if c == "\"" {
+                    if i + 1 < n and cs[i + 1] == "\"" {
+                        field = field.concat("\"")
+                        i += 2
+                    } else {
+                        in_quotes = false
+                        i += 1
+                    }
                 } else {
-                    in_quotes = false
+                    if c == "\n" {
+                        line += 1
+                    }
+                    field = field.concat(c)
                     i += 1
                 }
             } else {
-                if c == "\n" {
-                    line += 1
-                }
-                field = field.concat(c)
-                i += 1
-            } if in_quotes else if c == "\"" and field == "" and not field_quoted {
-                in_quotes = true
-                field_quoted = true
-                started = true
-                i += 1
-            } else if c == self.delimiter {
-                record.push(self._finish(field, field_quoted))
-                field = ""
-                field_quoted = false
-                started = true
-                i += 1
-            } else if c == "\n" {
-                if started or record.len() > 0 or field_quoted {
+                if c == "\"" and field == "" and not field_quoted {
+                    in_quotes = true
+                    field_quoted = true
+                    started = true
+                    i += 1
+                } else if c == self.delimiter {
                     record.push(self._finish(field, field_quoted))
-                    records.push(record)
-                    record = _new_row()
+                    field = ""
+                    field_quoted = false
+                    started = true
+                    i += 1
+                } else if c == "\n" {
+                    if started or record.len() > 0 or field_quoted {
+                        record.push(self._finish(field, field_quoted))
+                        records.push(record)
+                        record = _new_row()
+                    }
+                    field = ""
+                    field_quoted = false
+                    started = false
+                    line += 1
+                    i += 1
+                } else if c == "\r" {
+                    i += 1
+                } else {
+                    field = field.concat(c)
+                    started = true
+                    i += 1
                 }
-                field = ""
-                field_quoted = false
-                started = false
-                line += 1
-                i += 1
-            } else if c == "\r" {
-                i += 1
-            } else {
-                field = field.concat(c)
-                started = true
-                i += 1
             }
         }
         if in_quotes {
